@@ -1,0 +1,62 @@
+<!-- Practice Question 4 — Contact Us Page (HTML Only)
+✅ Requirements:
+1️⃣ Header
+Use <header>
+Store name inside <h1>
+Navigation menu using <nav>
+Links:
+Home
+Products
+Contact
+2️⃣ Main Section
+Use <section>
+Add heading “Contact Us”
+Create a contact form using <form>
+The form must include:
+Name (label + input type="text")
+Email (label + input type="email")
+Message (label + <textarea>)
+Submit button (<button> or <input type="submit">)
+3️⃣ Footer
+Use <footer>
+Text:
+© 2026 My Online Store. All rights reserved. -->
+<html>
+<head>
+    <title>Style With MOoN - Contact Us</title>
+
+</head>
+<body>
+<h1>Style With MOoN</h1>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#">Contact</a>
+
+    </nav>
+    <main>
+        <section>
+            <h2>Contact Us</h2>
+            <form>
+            <div>
+                <label for="Name">Name:</label>
+                <input type="text" id="Name" name="Name" required>
+            </div>
+            <div>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            </div>
+            <div>
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="4" cols="50"></textarea>
+            </div>
+            <div><button>Submit</button></div>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>© 2026 Style With MOoN. All rights reserved.</p>
+    </footer>
+</body>
+</html>

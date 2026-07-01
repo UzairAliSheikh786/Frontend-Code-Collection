@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bin Sami Store</title>
+<style>
+body
+{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#efefef45;
+  color:#111111}
+
+img{
+  display:block;
+  max-width:100%}
+a{
+  text-decoration:none;
+  color:inherit}
+.hero{
+  position:relative;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden}
+.bg-slides{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  filter:brightness(0.5);
+  transition:background-image 1s ease-in-out}
+.logo-wrap{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  color:#120000}
+.logo{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  box-shadow:0 10px 30px rgba(232,224,3,0.619);
+  animation:logoFloat 4s ease-in-out infinite}
+.brand{
+  font-size:48px;
+  margin:10px 0;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  text-shadow:0 4px 20px rgba(117,198,12,0.6)}
+.tag{
+  opacity:0.9}
+.hero-nav{  
+  margin-top:18px}
+.btn{
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:8px;
+  background:#ce5606;
+  color:#0b0a0af1;
+  margin:0 8px;
+  box-shadow:0 8px 20px rgba(8, 0, 4, 0.991)}
+.btn-light{
+  background:rgba(222, 103, 5, 0.95);
+  color:#0a0a01}
+..contact-actions{
+  position:absolute;
+  top:20px;
+  right:20px;
+  display:flex;
+  gap:10px;
+  z-index:5;
+}
+@keyframes logoFloat{0%{transform:translateY(-12px)}50%{transform:translateY(6px)}100%{transform:translateY(-12px)}}
+.container{
+  padding:24px;
+  max-width:1100px;
+  margin:0 auto}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;margin-bottom:28px}
+.card{
+  background:#9f8d02d3;
+  border-radius:10px;
+  box-shadow:0 8px 20px rgba(6, 220, 120, 0.06);
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .18s ease}
+.card:hover{
+  transform:translateY(-6px)}
+.card-body{
+  padding:12px}
+.card-body h4{
+  margin:0 0 6px}
+.card-body p{
+  margin:0;color:#0c6998}
+.card-actions{
+  display:flex;
+  gap:8px;
+  margin-top:10px}
+.small-btn{
+  padding:8px 10px;
+  border-radius:8px;
+  border:1px solid #000;
+  background:#4a910b}
+.modal{
+  position:fixed;
+  inset:0;display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.6);
+  z-index:60}
+.modal-content{
+  background:#eae4e4;
+  padding:16px;
+  border-radius:10px;
+  width:360px;
+  max-width:94%}
+.modal-content img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+  border-radius:8px}
+.modal-row{
+  display:flex;
+  gap:10px;
+  margin-top:12px}
+.size-select{
+  flex:1;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #080000}
+.add-cart{
+  background:#e6dfe3;
+  color:#377805;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer}
+.contact-actions{
+  position:fixed;
+  top:20px;
+  right:20px;
+  display:flex;
+  gap:12px;
+  z-index:9999;
+}
+
+.contact-actions a{
+  width:48px;
+  height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  font-size:20px;
+  color:#fff;
+  box-shadow:0 8px 22px rgba(0,0,0,0.35);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.contact-actions a:hover{
+  transform:scale(1.15);
+  box-shadow:0 12px 30px rgba(0,0,0,0.45);
+}
+
+/* Individual colors */
+.contact-actions .call{
+  background:#007bff;   /* Blue */
+}
+
+.contact-actions .email{
+  background:#e63946;   /* Red */
+}
+
+.contact-actions .whatsapp{
+  background:#25d366;   /* WhatsApp Green */
+}
+
+/* Mobile view */
+@media (max-width:600px){
+  .contact-actions{
+    top:auto;
+    bottom:20px;
+    right:20px;
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<body>
+  <div class="contact-actions">
+  <a href="tel:+923223606566" class="call" title="Call">
+    <i class="fas fa-phone"></i>
+  </a>
+
+  <a href="mailto:saadsamirajputsaadsami@gmail.com" class="email" title="Email">
+    <i class="fas fa-envelope"></i>
+  </a>
+
+  <a href="https://wa.me/923126502085" class="whatsapp" title="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+
+<div class="hero">
+  <div id="bg-slides" class="bg-slides"></div>
+  <div class="logo-wrap">
+
+    <img src="haa (1).png" alt="Bin Sami" class="logo" />
+    <h1 class="brand">Bin Sami</h1>
+    <p class="tag">Collections • Timeless • Style</p>
+  </div>
+</div>
+<main class="container" id="Kids">
+<h2>Kids — Summer Collection</h2>
+<section class="grid" id="kids-summer"></section>
+<h2>Kids — Winter Collection</h2>
+<section class="grid" id="kids-winter"></section>
+</main>
+
+<div id="modal" class="modal">
+  <div class="modal-content" id="modal-content"></div>
+</div>
+
+<script>
+const bgSlides=[
+  '1.jpg',
+  '2.jpg',
+  '3.jpg',
+  '4.jpg',
+  '5.jpg',
+  '6.jpg',
+  '7.jpg',
+  '8.jpg'
+];
+
+let slideIndex=0;
+function showBgSlide(){const el=document.getElementById('bg-slides');if(!el)return;slideIndex=(slideIndex+1)%bgSlides.length;el.style.backgroundImage=`url(${bgSlides[slideIndex]})`}
+(function initBg(){const el=document.getElementById('bg-slides');if(el)el.style.backgroundImage=`url(${bgSlides[0]})`;setInterval(showBgSlide,3500);})();
+
+const kidsSummer=[
+  {id:'ks1',img:'pictur/a.jpg',title:'Kids Summer Tee 1',price:4000,discount:10},
+  {id:'ks2',img:'pictur/c.jpg',title:'Kids Summer Tee 2',price:550,discount:10},
+   {id:'ks1',img:'pictur/d.jpg',title:'Kids Summer Tee 3',price:600,discount:10},
+  {id:'ks2',img:'pictur/h.jpg',title:'Kids Summer Tee 4',price:550,discount:10},
+  {id:'ks1',img:'pictur/j.jpg',title:'Kids Summer Tee 5',price:600,discount:10},
+  {id:'ks2',img:'pictur/l.jpg',title:'Kids Summer Tee 6',price:550,discount:10},
+   {id:'ks1',img:'1.jpg',title:'Kids Summer Tee 7',price:600,discount:10},
+  {id:'ks2',img:'2.jpg',title:'Kids Summer Tee 8',price:550,discount:10}
+];
+
+const kidsWinter=[
+  {id:'kw1',img:'pictur/f coat.jpg',title:'Kids Winter Jacket 1',price:1200},
+  {id:'kw2',img:'pictur/g.coat.jpg',title:'Kids Winter Jacket 2',price:1000},
+  {id:'kw1',img:'pictur/z.coat.jpg',title:'Kids Winter Jacket 3',price:1200},
+  {id:'kw2',img:'pictur/TK 2.jpg',title:'Kids Winter Jacket 4',price:1000},
+  {id:'kw1',img:'pictur/TK 3.jpg',title:'Kids Winter Jacket 5',price:1200},
+  {id:'kw1',img:'pictur/TK 4.jpg',title:'Kids Winter Jacket 5',price:1200},
+  {id:'kw2',img:'1.jpg',title:'Kids Winter Jacket 7',price:1200},
+  {id:'kw2',img:'3.jpg',title:'Kids Winter Jacket 8',price:1000},
+];
+
+function mkCard(item)
+{return `<div class="card" data-id="${item.id}" onclick="openProduct('${item.id}')"><img src="${item.img}" alt="${item.title}"><div class="card-body"><h4>${item.title}</h4>${item.discount > 0
+ ? `<p>
+ <del>Rs. ${item.price}</del>
+ <strong> Rs. ${item.price - (item.price * item.discount / 100)}</strong>
+ <span style="color:red;"> (${item.discount}% OFF)</span>
+ </p>`
+ : `<p>Rs. ${item.price}</p>`
+}
+<div class="card-actions"><button class="small-btn" onclick="event.stopPropagation(); quickView('${item.id}')">Quick View</button></div></div></div>`}
+
+function fillIfExists(){
+  const ks=document.getElementById('kids-summer'); if(ks) ks.innerHTML=kidsSummer.map(mkCard).join('');
+  const kw=document.getElementById('kids-winter'); if(kw) kw.innerHTML=kidsWinter.map(mkCard).join('');
+}
+
+if(document.readyState==='loading')
+{
+  document.addEventListener('DOMContentLoaded',fillIfExists);
+}
+else fillIfExists();
+
+document.addEventListener('click',(e)=>
+{const modal=document.getElementById('modal');
+if(modal&&modal.style.display==='flex'&&e.target===modal)
+{closeModal();}});
+
+function findItemById(id)
+{return[...kidsSummer,...kidsWinter].find(x=>x.id===id);}
+function openProduct(id)
+{const item=findItemById(id);if(!item)return;
+  const modal=document.getElementById('modal');
+  const html=`<div class="modal-content"><img src="${item.img}" alt="${item.title}"><h3>${item.title}</h3>${item.discount > 0
+ ? `<p>
+ <del>Rs. ${item.price}</del>
+ <strong> Rs. ${item.price - (item.price * item.discount / 100)}</strong>
+ <span style="color:red;"> (${item.discount}% OFF)</span>
+ </p>`
+ : `<p>Price: Rs. ${item.price}</p>`
+}
+<div class="modal-row"><select class="size-select" id="selected-size"><option value="">Choose size</option><option value="S">S</option><option value="M">M</option></select><button class="add-cart" onclick="addToCart('${item.id}')">Add</button></div></div>`;
+  document.getElementById('modal-content').innerHTML=html;modal.style.display='flex';}
+function quickView(id)
+{openProduct(id);}
+function closeModal()
+{const modal=document.getElementById('modal');
+if(modal)modal.style.display='none';
+}
+let cartCount=0;
+function addToCart(id)
+{const sizeEl=document.getElementById('selected-size');
+if(!sizeEl||!sizeEl.value)
+{alert('Please select a size first');
+return;}
+cartCount++;
+closeModal();
+}
+window.openProduct=openProduct;
+window.quickView=quickView;
+window.addToCart=addToCart;
+window.closeModal=closeModal;
+</script>
+</body>
+</html>

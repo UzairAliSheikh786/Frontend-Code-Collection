@@ -1,0 +1,98 @@
+<!-- Practice Question 6 — Student Registration & List
+✅ Requirements:
+1️⃣ Header
+Use <header>
+Heading in <h1> → Student Portal
+<nav> with links:
+Home
+Register
+Students
+2️⃣ Main Section
+🔹 Section 1: Registration Form
+Use <section>
+Heading: Student Registration
+Create a <form> with:
+Name (text input)
+Email (email input)
+Course (text input)
+Submit button
+🔹 Section 2: Student List Table
+Use another <section>
+Heading: Registered Students
+Create a <table> with:
+Table Head
+Name
+Email
+Course
+Table Body
+Add at least 3 students
+3️⃣ Footer
+Use <footer>
+Text:
+© 2026 Student Portal. All rights reserved. -->
+<html>
+    <head>
+        <title>Student Portal</title>
+    </head>
+    <body>
+        <header>
+            <h1>Student Portal</h1>
+            <nav>
+                <a href="#">Home</a>
+                <a href="#">Register</a>
+                <a href="#">Students</a>
+            </nav>
+        <main>
+            <section>
+                <h2>Student Registration Form</h2>
+                <form>
+                    <div>
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                   <div>
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>  
+                   <div>
+                        <label for="course">Course:</label>
+                        <input type="text" id="course" name="course" required>
+                    </div>  
+                 <div>
+                        <button type="submit">Register</button>
+                 </div>   
+                </form>
+            </section>
+            <section>
+                <h2>Registered Students</h2>
+                <table>
+                    <thead>
+                        <Tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                        </Tr>
+                    </thead>
+                    <tbody>
+                            <tr>
+                                <td>Uzair Ali</td>
+                                <td>uzair@gmail.com</td>
+                                <td>Web Development</td>
+                            </tr>
+                            <tr>
+                                <td>Ibad Khan</td>
+                                <td>ibad@gmail.com</td>
+                                <td>Python</td>
+                            </tr>
+                            <tr>
+                                <td>Saad Raj</td>
+                                <td>saad@gmail.com</td>
+                                <td>Data Science</td>
+                            </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+        <footer><p>&copy; 2026 Student Portal. All rights reserved.</p></footer>
+        </body>
+</html>

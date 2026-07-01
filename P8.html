@@ -1,0 +1,132 @@
+<!-- Make a complete webpage using ALL major HTML tags together
+Requirements:
+1️⃣ Header
+<header>
+Store name →  in <h1>
+<nav> links:
+Home
+Products
+Gallery
+Contact
+2️⃣ Main Content
+🔹 Section 1 — About
+<section>
+Heading: About Us
+One paragraph about the store
+🔹 Section 2 — Product Gallery
+<section>
+Heading: Our Products
+Create 3 product cards using <div>
+Each card:
+<h3> product name
+<p> description
+“Buy Now” link
+🔹 Section 3 — Price Table
+<section>
+Heading: Price List
+<table>
+Columns:
+Product
+Category
+Price
+Add 3 rows
+🔹 Section 4 — Contact Form
+<section>
+Heading: Contact Us
+<form> with:
+Name
+Email
+Message
+Submit button
+3️⃣ Footer
+<footer> -->
+<!DOCTYPE html>
+<head>
+    <title>Style With MoON</title>
+</head>
+<body>
+    <header>
+        <h1>Style With MoON</h1>
+    <nav>
+        <a href ="#">Home</a>
+        <a href ="#">Products</a>
+        <a href ="#">Gallery</a>
+        <a href ="#">Contact</a>
+    </nav>
+     </header>
+    <main>
+        <section>
+            <h2>About Our Store</h2>
+            <p>Style With MoON is your go-to destination for trendy and affordable fashion. We offer a wide range of clothing and accessories to help you express your unique style.</p>
+        </section>
+        <SECTION>
+            <h2>Our Products</h2>
+             <div>
+                <h3>Casual Sneakers</h3>
+                <p>Comfortable and stylish sneakers for everyday wear.</p>
+                <a href="#">Buy Now</a>
+            </div>
+            <div>
+                <h3>Summer Dress</h3>
+                <p>A light and breezy summer dress perfect for sunny days.</p>
+                <a href="#">Buy Now</a>
+            </div>
+            <div>
+                <h3>Accessories</h3>
+                <p>Complete your look with our trendy accessories.</p>
+                <a href="#">Buy Now</a>
+            </div>
+        </SECTION>
+        <section>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Category </th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Casual Sneakers</td>
+                        <td>Footwear</td>
+                        <td>Rs.3999</td>
+                    </tr>
+                    <tr>
+                        <td>Summer Dress</td>
+                        <td>Clothing</td>
+                        <td>Rs.4999</td>
+                    </tr>
+                    <tr>
+                        <td>Accessories</td>
+                        <td>Fashion</td>
+                        <td>Rs.2999</td>
+                    </tr>
+                </tbody>
+                </table>
+        </section> 
+          <section>
+            <h3>Contact Us</h3>
+            <form>
+                <div>
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name">
+                </div>
+                <div>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email">
+            </div>  
+                <div>
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message"></textarea>
+                </div>
+                <div>
+                    <button type="submit">Submit</button>
+                </div>
+            </form>
+          </section>
+     </main>
+     <footer>
+        <p>&copy; 2026 Style With MoON. All rights reserved.</p>
+        </footer>
+</body>

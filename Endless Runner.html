@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Runner Final Fix</title>
+<style>
+body { margin:0; overflow:hidden; }
+canvas { display:block; background:#87CEEB; }
+</style>
+</head>
+<body>
+
+<canvas id="gameCanvas"></canvas>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const groundHeight = 100;
+const gravity = 1;
+
+const player = {
+  x: 150,
+  y: canvas.height - groundHeight - 60,
+  width: 50,
+  height: 60,
+  velocityY: 0,
+  onGround: true
+};
+
+let obstacles = [];
+let isGameOver = false;
+
+function jump() {
+  if (player.onGround) {
+    player.velocityY = -22;
+    player.onGround = false;
+  }
+}
+
+// KEYBOARD JUMP
+document.addEventListener("keydown", function(e) {
+  if (e.code === "Space" || e.code === "ArrowUp") {
+    e.preventDefault();
+    jump();
+  }
+});
+
+// MOUSE CLICK JUMP (mobile bhi support karega)
+document.addEventListener("click", jump);
+
+function spawnObstacle() {
+  obstacles.push({
+    x: canvas.width,
+    y: canvas.height - groundHeight - 60,
+    width: 40,
+    height: 60
+  });
+}
+
+setInterval(spawnObstacle, 2000);
+
+function update() {
+  if (isGameOver) return;
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  // Ground
+  ctx.fillStyle = "#333";
+  ctx.fillRect(0, canvas.height - groundHeight, canvas.width, groundHeight);
+
+  // Gravity physics
+  player.velocityY += gravity;
+  player.y += player.velocityY;
+
+  if (player.y >= canvas.height - groundHeight - player.height) {
+    player.y = canvas.height - groundHeight - player.height;
+    player.velocityY = 0;
+    player.onGround = true;
+  }
+
+  // Draw player
+  ctx.fillStyle = "red";
+  ctx.fillRect(player.x, player.y, player.width, player.height);
+
+  // Obstacles
+  ctx.fillStyle = "black";
+  for (let i = 0; i < obstacles.length; i++) {
+    obstacles[i].x -= 8;
+    ctx.fillRect(obstacles[i].x, obstacles[i].y, obstacles[i].width, obstacles[i].height);
+
+    // Collision
+    if (
+      player.x < obstacles[i].x + obstacles[i].width &&
+      player.x + player.width > obstacles[i].x &&
+      player.y < obstacles[i].y + obstacles[i].height &&
+      player.y + player.height > obstacles[i].y
+    ) {
+      alert("Game Over");
+      location.reload();
+    }
+
+    if (obstacles[i].x < -50) {
+      obstacles.splice(i,1);
+      i--;
+    }
+  }
+
+  requestAnimationFrame(update);
+}
+
+update();
+</script>
+
+</body>
+</html>
