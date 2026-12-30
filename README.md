@@ -31,3 +31,7 @@ Most standalone HTML files can be opened directly in a modern browser. For proje
 ## Author
 
 **Uzair Ali** · [GitHub](https://github.com/UzairAliSheikh786)
+
+## Search Keywords
+
+frontend, html, html5, css, css3, javascript, web-development, tailwind-css, frontend-projects, beginner-projects
