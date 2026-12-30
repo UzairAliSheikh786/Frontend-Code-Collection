@@ -1,0 +1,33 @@
+# Frontend Code Collection
+
+A collection of small front-end exercises, interactive browser experiments, and practice pages built with HTML, CSS, and JavaScript.
+
+## Examples
+
+- Number guessing game
+- Click-the-box game
+- Endless runner experiment
+- Drag-and-drop interaction
+- Signup page and standalone HTML practice pages
+- CSS styling and JavaScript examples
+
+## Technologies
+
+- HTML5
+- CSS3
+- JavaScript
+- Tailwind CSS configuration in selected experiments
+
+## Run locally
+
+Most standalone HTML files can be opened directly in a modern browser. For projects that load local assets or scripts, open the repository in VS Code and use a local development server such as Live Server.
+
+## Repository notes
+
+- Each HTML file may be a separate exercise or experiment.
+- Some projects may share `main.js` or stylesheet files; check references before moving files.
+- This is a learning collection rather than a single production-ready website.
+
+## Author
+
+**Uzair Ali** · [GitHub](https://github.com/UzairAliSheikh786)
