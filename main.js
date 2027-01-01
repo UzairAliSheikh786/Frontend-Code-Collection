@@ -1,103 +1,113 @@
-// Signup form validation
+// Front-end-only signup form validation demo.
 (function () {
-    function strengthScore(pw) {
-        if (!pw) return 0;
-        let score = Math.min(6, pw.length) * 6;
-        if (/([A-Z])/.test(pw)) score += 10;
-        if (/([0-9])/.test(pw)) score += 10;
-        if (/([^A-Za-z0-9])/.test(pw)) score += 14;
+    function strengthScore(password) {
+        if (!password) return 0;
+
+        let score = Math.min(6, password.length) * 6;
+        if (/[A-Z]/.test(password)) score += 10;
+        if (/[0-9]/.test(password)) score += 10;
+        if (/[^A-Za-z0-9]/.test(password)) score += 14;
+
         return Math.min(100, score);
     }
-    
+
     function barColorByScore(score) {
         if (score < 30) return 'linear-gradient(90deg,var(--error),#ff907a)';
         if (score < 60) return 'linear-gradient(90deg,#ffd166,var(--accent-1))';
         return 'linear-gradient(90deg,var(--accent-1),var(--accent-2))';
     }
-    
+
     document.addEventListener('DOMContentLoaded', () => {
         const form = document.getElementById('signup-form');
-        const btn = document.getElementById('submit-btn');
         const status = document.getElementById('status');
-        const pw = document.getElementById('password');
-        const confirm = document.getElementById('confirm');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirm');
         const toggle = document.getElementById('pw-toggle');
         const strengthBar = document.getElementById('strength-bar');
 
-        // Password visibility toggle
+        if (!form || !status || !password || !confirmPassword) return;
+
+        // Use form.elements to avoid collisions with built-in form properties,
+        // such as HTMLFormElement.name.
+        const nameInput = form.elements.namedItem('name');
+        const emailInput = form.elements.namedItem('email');
+        const submitButton = document.getElementById('submit-btn');
+
+        if (!nameInput || !emailInput || !submitButton) return;
+
+        function showStatus(message) {
+            status.hidden = false;
+            status.textContent = message;
+        }
+
+        // Password visibility toggle.
         toggle?.addEventListener('click', () => {
-            const isPassword = pw.type === 'password';
-            pw.type = isPassword ? 'text' : 'password';
-            confirm.type = isPassword ? 'text' : 'password';
-            toggle.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+            const showPassword = password.type === 'password';
+            password.type = showPassword ? 'text' : 'password';
+            confirmPassword.type = showPassword ? 'text' : 'password';
+            toggle.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
         });
-        
-        // Password strength indicator
-        pw?.addEventListener('input', () => {
-            const score = strengthScore(pw.value);
+
+        // Password strength indicator is a visual estimate, not a security assessment.
+        password.addEventListener('input', () => {
+            const score = strengthScore(password.value);
             if (strengthBar) {
                 strengthBar.style.width = score + '%';
                 strengthBar.style.background = barColorByScore(score);
             }
         });
-        
-        // Form validation function
+
         function validate() {
-            const name = form.name.value.trim();
-            const email = form.email.value.trim();
-            const pass = pw.value;
-            const conf = confirm.value;
-            
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            const ok = name && 
-                      email && 
-                      emailRegex.test(email) && 
-                      pass.length >= 6 && 
-                      pass === conf;
-            
-            btn.disabled = !ok;
-            return ok;
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            const pass = password.value;
+            const confirmation = confirmPassword.value;
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            const valid = Boolean(
+                name &&
+                emailPattern.test(email) &&
+                pass.length >= 6 &&
+                pass === confirmation
+            );
+
+            submitButton.disabled = !valid;
+            return valid;
         }
 
-        // Add validation listeners to all inputs
-        form.querySelectorAll('input').forEach(i =>
-            i.addEventListener('input', validate)
-        );
-        
-        // Initial validation
+        form.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', validate);
+        });
+
         validate();
 
-        // Form submission handler
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
+        form.addEventListener('submit', event => {
+            event.preventDefault();
             if (!validate()) return;
-            
-            btn.classList.add('loading');
-            
-            setTimeout(() => {
-                btn.classList.remove('loading');
-                status.hidden = false;
-                status.textContent = 'Account created - welcome to Makos Tech!';
-                
-                setTimeout(() => status.hidden = true, 4500);
+
+            submitButton.disabled = true;
+            submitButton.classList.add('loading');
+            showStatus('Validating demo form…');
+
+            window.setTimeout(() => {
+                submitButton.classList.remove('loading');
+                showStatus('Demo only: the form was validated locally. No account was created and no data was sent.');
                 form.reset();
-                if (strengthBar) strengthBar.style.width = '0%';
+                if (strengthBar) {
+                    strengthBar.style.width = '0%';
+                    strengthBar.style.background = '';
+                }
                 validate();
-            }, 1000);
+            }, 500);
         });
 
-        // Google sign-in demo
+        // These controls are placeholders; no OAuth provider is configured.
         document.getElementById('google-sign')?.addEventListener('click', () => {
-            status.hidden = false;
-            status.textContent = 'Redirecting to Google (demo)...';
-            setTimeout(() => status.hidden = true, 1600);
+            showStatus('Google sign-in is a demo placeholder. OAuth is not configured.');
         });
 
-        // GitHub sign-in demo
         document.getElementById('github-sign')?.addEventListener('click', () => {
-            status.hidden = false;
-            status.textContent = 'Redirecting to GitHub (demo)...';
-            setTimeout(() => status.hidden = true, 1600);
+            showStatus('GitHub sign-in is a demo placeholder. OAuth is not configured.');
         });
     });
 })();
