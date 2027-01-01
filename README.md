@@ -26,12 +26,14 @@ Most standalone HTML files can be opened directly in a modern browser. For proje
 
 - Each HTML file may be a separate exercise or experiment.
 - Some projects may share `main.js` or stylesheet files; check references before moving files.
+- The signup page is a client-side validation demo only; it does not create accounts, send form data, or implement Google/GitHub OAuth.
+- The password-strength bar is a visual heuristic, not a cryptographic password-strength assessment.
 - This is a learning collection rather than a single production-ready website.
 
 ## Author
 
 **Uzair Ali** · [GitHub](https://github.com/UzairAliSheikh786)
 
-## Search Keywords
+## Search keywords
 
 frontend, html, html5, css, css3, javascript, web-development, tailwind-css, frontend-projects, beginner-projects
